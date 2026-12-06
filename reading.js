@@ -64,7 +64,10 @@ function showTranslation(button, pin = false) {
   const { width, height } = tooltip.getBoundingClientRect();
   const center = word.left + (word.width - width) / 2;
   tooltip.style.left = Math.max(8, Math.min(center, innerWidth - width - 8)) + "px";
-  tooltip.style.top = (word.top > height + 12 ? word.top - height - 6 : word.bottom + 6) + "px";
+  const above = word.top - height - 6;
+  const below = word.bottom + 6;
+  const top = above >= 8 ? above : below;
+  tooltip.style.top = Math.max(8, Math.min(top, innerHeight - height - 8)) + "px";
 }
 
 function renderWords(container, sentence) {
